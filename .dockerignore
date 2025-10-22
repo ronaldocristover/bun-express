@@ -11,3 +11,20 @@ coverage
 .idea
 *.log
 logs
+
+# Bun specific
+bun.lockb
+.bun
+
+# TypeScript specific
+*.tsbuildinfo
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -47,5 +47,6 @@ export default function errorHandler(
       message,
       requestId: req.id,
     },
+    timestamp: new Date().toISOString(),
   });
 }

@@ -1,5 +1,6 @@
 # dependencies (bun install)
 node_modules
+bun.lockb
 
 # output
 out
@@ -26,6 +27,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .eslintcache
 .cache
 *.tsbuildinfo
+.bun
 
 # IntelliJ based IDEs
 .idea

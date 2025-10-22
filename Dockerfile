@@ -1,42 +1,33 @@
-# Build stage
-FROM oven/bun:1 as builder
+# Even more aggressive optimization
+FROM oven/bun:1-alpine as builder
 
 WORKDIR /app
-
-# Copy package files
-COPY package.json bun.lockb ./
-
-# Install dependencies
-RUN bun install --frozen-lockfile --production
-
-# Copy source code
+COPY package.json bun.lock* ./
+RUN bun install --frozen-lockfile
 COPY . .
+RUN bunx prisma generate && bun run build
 
-# Generate Prisma client
-RUN bunx prisma generate
+# Production - distroless-style
+FROM oven/bun:1-alpine
 
-# Build TypeScript
-RUN bun run build
-
-# Production stage
-FROM oven/bun:1-slim
+RUN apk add --no-cache openssl curl
 
 WORKDIR /app
 
-# Copy built files and dependencies
+# Copy built application
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/package.json ./
 
-# Create logs directory
-RUN mkdir -p logs
+# Only install production dependencies
+RUN bun install --frozen-lockfile --production && \
+  bun pm cache rm && \
+  rm -rf /root/.bun/install/cache
 
-# Expose port
+USER bun
 EXPOSE 3000
 
-# Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD curl -f http://localhost:3000/health || exit 1
 
-# Start application
 CMD ["bun", "run", "dist/server.js"]
