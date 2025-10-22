@@ -45,6 +45,22 @@ export class UserService {
       return user;
     } catch (error) {
       logger.error('Error creating user:', error);
+
+      // Handle Prisma errors specifically
+      if (error && typeof error === 'object' && 'code' in error) {
+        const prismaError = error as { code: string; message: string };
+
+        if (prismaError.code === 'P2021') {
+          logger.error('Database table does not exist:', prismaError.message);
+          throw new AppError('Database configuration error', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_TABLE_NOT_FOUND');
+        }
+
+        if (prismaError.code.startsWith('P')) {
+          logger.error('Prisma database error:', { code: prismaError.code, message: prismaError.message });
+          throw new AppError('Database operation failed', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_ERROR');
+        }
+      }
+
       throw error;
     }
   }
@@ -82,6 +98,22 @@ export class UserService {
       return { users, total };
     } catch (error) {
       logger.error('Error fetching users:', error);
+
+      // Handle Prisma errors specifically
+      if (error && typeof error === 'object' && 'code' in error) {
+        const prismaError = error as { code: string; message: string };
+
+        if (prismaError.code === 'P2021') {
+          logger.error('Database table does not exist:', prismaError.message);
+          throw new AppError('Database configuration error', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_TABLE_NOT_FOUND');
+        }
+
+        if (prismaError.code.startsWith('P')) {
+          logger.error('Prisma database error:', { code: prismaError.code, message: prismaError.message });
+          throw new AppError('Database operation failed', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_ERROR');
+        }
+      }
+
       throw error;
     }
   }
@@ -115,6 +147,22 @@ export class UserService {
       return user;
     } catch (error) {
       logger.error('Error fetching user:', error);
+
+      // Handle Prisma errors specifically
+      if (error && typeof error === 'object' && 'code' in error) {
+        const prismaError = error as { code: string; message: string };
+
+        if (prismaError.code === 'P2021') {
+          logger.error('Database table does not exist:', prismaError.message);
+          throw new AppError('Database configuration error', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_TABLE_NOT_FOUND');
+        }
+
+        if (prismaError.code.startsWith('P')) {
+          logger.error('Prisma database error:', { code: prismaError.code, message: prismaError.message });
+          throw new AppError('Database operation failed', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_ERROR');
+        }
+      }
+
       throw error;
     }
   }
@@ -145,6 +193,22 @@ export class UserService {
       return user;
     } catch (error) {
       logger.error('Error updating user:', error);
+
+      // Handle Prisma errors specifically
+      if (error && typeof error === 'object' && 'code' in error) {
+        const prismaError = error as { code: string; message: string };
+
+        if (prismaError.code === 'P2021') {
+          logger.error('Database table does not exist:', prismaError.message);
+          throw new AppError('Database configuration error', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_TABLE_NOT_FOUND');
+        }
+
+        if (prismaError.code.startsWith('P')) {
+          logger.error('Prisma database error:', { code: prismaError.code, message: prismaError.message });
+          throw new AppError('Database operation failed', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_ERROR');
+        }
+      }
+
       throw error;
     }
   }
@@ -161,6 +225,22 @@ export class UserService {
       logger.info(`User deleted: ${id}`);
     } catch (error) {
       logger.error('Error deleting user:', error);
+
+      // Handle Prisma errors specifically
+      if (error && typeof error === 'object' && 'code' in error) {
+        const prismaError = error as { code: string; message: string };
+
+        if (prismaError.code === 'P2021') {
+          logger.error('Database table does not exist:', prismaError.message);
+          throw new AppError('Database configuration error', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_TABLE_NOT_FOUND');
+        }
+
+        if (prismaError.code.startsWith('P')) {
+          logger.error('Prisma database error:', { code: prismaError.code, message: prismaError.message });
+          throw new AppError('Database operation failed', HTTP_STATUS.INTERNAL_SERVER_ERROR, 'DATABASE_ERROR');
+        }
+      }
+
       throw error;
     }
   }

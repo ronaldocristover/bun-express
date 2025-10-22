@@ -27,8 +27,8 @@ export class UserController {
 
   getUsers = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const page = (req.query.page as number) || 1;
-      const limit = (req.query.limit as number) || 10;
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 10;
       const search = req.query.search as string;
 
       const result = await this.userService.getUsers(page, limit, search);

@@ -14,16 +14,35 @@ export const redis = new Redis({
 });
 
 export async function connectRedis() {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
+    let hasResolved = false;
+
     redis.on('connect', () => {
-      logger.info('Redis connected successfully');
-      resolve(true);
+      if (!hasResolved) {
+        hasResolved = true;
+        logger.info('Redis connected successfully');
+        resolve(true);
+      }
     });
 
     redis.on('error', (error) => {
       logger.error('Redis connection error:', error);
-      reject(error);
+      if (!hasResolved) {
+        hasResolved = true;
+        // Don't reject the promise, just resolve with false so server can start
+        logger.warn('Server will continue without Redis cache');
+        resolve(false);
+      }
     });
+
+    // Add timeout to prevent hanging
+    setTimeout(() => {
+      if (!hasResolved) {
+        hasResolved = true;
+        logger.warn('Redis connection timeout - server will continue without Redis cache');
+        resolve(false);
+      }
+    }, 5000);
   });
 }
 

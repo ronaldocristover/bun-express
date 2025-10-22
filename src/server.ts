@@ -14,9 +14,13 @@ async function startServer() {
     await connectDatabase();
     logger.info('✅ Database connected');
 
-    // Connect to Redis
-    await connectRedis();
-    logger.info('✅ Redis connected');
+    // Connect to Redis (optional)
+    const redisConnected = await connectRedis();
+    if (redisConnected) {
+      logger.info('✅ Redis connected');
+    } else {
+      logger.warn('⚠️ Redis not available - continuing without cache');
+    }
 
     // Start Express Server
     server = app.listen(PORT, () => {
